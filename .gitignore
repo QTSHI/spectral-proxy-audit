@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+id_ed25519
+id_ed25519.pub
+.synapseConfig
+
+# Weights and checkpoints
+*.pt
+*.pth
+*.ckpt
+*.onnx
+checkpoints/
+weights/
+
+# Data, runs, and caches
+data/
+runs/
+runs_*/
+# Real / large scientific arrays (keep fake_data/*.mat if already tracked)
+*.h5
+*.hdf5
+*.nii
+*.nii.gz
+*.npz
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# Archives (do not commit paper/audit bundles)
+*.tar
+*.tar.gz
+*.zip

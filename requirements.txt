@@ -1,0 +1,12 @@
+# Inferred from first-party and third_party imports in this tree.
+# Lab bytecode was CPython 3.11; syntax needs Python 3.9+.
+# Versions are unpinned because this export does not record a lockfile.
+torch
+torchvision
+timm
+numpy
+matplotlib
+scipy
+lpips
+Pillow
+pytest
