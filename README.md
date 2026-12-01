@@ -1,12 +1,16 @@
-# spectral-proxy-audit
+# Spectral Proxy Audit
 
-**Private, unpublished research code.** This repository is not published work and is not licensed for public use or redistribution. Weights, datasets, run directories, and manuscript files are not included.
+Pre-fine-tuning frozen spectral diagnosis and Iso-Proxy-Gain auditing of proxy-guided single-image super-resolution.
 
-The code implements **pre-fine-tuning frozen spectral diagnosis** of proxy-guided single-image super-resolution, plus **Iso-Proxy-Gain** gradient interventions used to audit whether a perceptual or segmentation proxy induces architecture-specific 2D Fourier artifacts.
+代理引导超分辨率的微调前冻结谱诊断，以及同等代理增益（Iso-Proxy-Gain）审计。
 
-Supported SR wrappers in `sr_models.py` include EDSR-x4, SwinIR-x4, and RRDBNet-x4 (ESRGAN-style). Proxy paths used in the scripts include LPIPS-VGG and DeepLabV3-ResNet50 (via torchvision).
+**Unpublished research code** by Quantao Shi (石全涛). This is not a published paper, not a complete reproduction bundle, and not a license to reuse or redistribute the work. Weights, datasets, run directories, and manuscripts are not included.
 
-This is a code-and-tests slice exported from a laboratory working directory. It is **not** a complete reproduction bundle.
+## Method
+
+The code inspects 2D Fourier artifacts that a perceptual or segmentation proxy can induce in single-image super-resolution, using a frozen / blind spectral probe and Iso-Proxy-Gain gradient interventions.
+
+SR wrappers in `sr_models.py` cover EDSR-x4, SwinIR-x4, and RRDBNet-x4 (ESRGAN-style). Scripts also use LPIPS-VGG and DeepLabV3-ResNet50 proxies (via torchvision).
 
 ## Layout
 
@@ -20,7 +24,7 @@ This is a code-and-tests slice exported from a laboratory working directory. It 
 
 ## Install
 
-Python 3.9+ is required (`from __future__ import annotations` plus built-in generic type hints). The laboratory environment that produced this code used **CPython 3.11**.
+Python 3.9+ is required. The original laboratory environment used CPython 3.11.
 
 ```bash
 python -m venv .venv
@@ -28,28 +32,26 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-PyTorch must match your local CPU or CUDA setup. This repository does not pin a wheel index.
+Install a PyTorch wheel that matches your CPU or CUDA setup. Versions are not pinned.
 
 ## Tests
-
-From the repository root:
 
 ```bash
 python -m pytest tests/ -q
 ```
 
-Tests add the repository root to `sys.path` themselves. They are mostly CPU unit tests with synthetic tensors; they do not require the excluded weights or datasets.
+Tests add the repository root to `sys.path`. They are mostly CPU unit tests with synthetic tensors and do not need the excluded weights or datasets.
 
-Some experiment scripts import `regflow_sr` or `baselines` from other laboratory projects. Those packages are **not** part of this repository, and those scripts are not covered by the unit tests above.
+Some experiment scripts import `regflow_sr` or `baselines` from other laboratory projects that are not in this repository. Those scripts are not covered by the unit tests above.
 
-## What was excluded
+## What is not in this repo
 
-- `runs/` (training and fine-tuning checkpoints, including `*.pt`)
-- `paper/` (unpublished manuscript, figures, rebuttal notes)
-- Virtual environments, `__pycache__`, and other caches
+- Training and fine-tuning checkpoints
+- Datasets
+- Unpublished manuscript files and paper figures
 
-Default data and weight paths in a few modules still point at laboratory absolute paths (for example under `/mnt/disk1/shiquantao/...`). This export does not rewrite those files. To run training or audit scripts locally, change those paths yourself and supply your own data and checkpoints.
+Some experiment scripts still contain local absolute paths. Replace those paths and supply your own data and checkpoints before running training or audit scripts.
 
 ## License
 
-All rights reserved for first-party code; see `LICENSE`. Third-party files in `third_party/` keep their upstream copyrights; see `THIRD_PARTY_NOTICES.md`. This code is unpublished research and must not be treated as released or openly reusable software.
+All rights reserved; see `LICENSE`. Third-party SwinIR and EDSR code is documented in `THIRD_PARTY_NOTICES.md`.
