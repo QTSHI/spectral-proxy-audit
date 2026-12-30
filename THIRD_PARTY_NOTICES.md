@@ -1,9 +1,9 @@
 # Third-party notices
 
 This repository includes vendored model code under `third_party/`. Those files
-keep their upstream authorship. They are included for research reproducibility
-in this private repository and are **not** relicensed by the All Rights
-Reserved notice on first-party code.
+keep their upstream authorship. They are included for research reproducibility.
+The All Rights Reserved notice applies to first-party code only. The upstream
+terms continue to apply to each third-party file.
 
 ## SwinIR — `third_party/network_swinir.py`
 
