@@ -1,10 +1,27 @@
 # Spectral Proxy Audit
 
-Pre-fine-tuning frozen spectral diagnosis and Iso-Proxy-Gain auditing of proxy-guided single-image super-resolution.
+Can a proxy objective improve its own score while introducing a visible frequency pattern? This code tests spectral changes before fine-tuning and compares interventions at the same proxy gain.
 
 代理引导超分辨率的微调前冻结谱诊断，以及同等代理增益（Iso-Proxy-Gain）审计。
 
-**Unpublished research code** by Quantao Shi (石全涛). This is not a published paper, not a complete reproduction bundle, and not a license to reuse or redistribute the work. Weights, datasets, run directories, and manuscripts are not included.
+**Unpublished research code** by Quantao Shi (石全涛). The repository contains the audit code and synthetic tests. Weights, datasets, run directories and manuscripts are excluded. The [license](LICENSE) covers first-party code and grants no permission for reuse or redistribution. See [third-party notices](THIRD_PARTY_NOTICES.md) for the vendored implementations.
+
+## Offline CPU checks
+
+Use a clean environment. Installing dependencies requires access to packages. The tests run offline after installation, using synthetic tensors and local model initialization.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest tests/ -q
+```
+
+Expect **17 passed**. The [follow-up tests](tests/test_paper_followups.py) check the batched top-50 score, bitwise rollback and segmentation metrics. [Probe tests](tests/test_blind_spectral_probe.py) exercise the frozen probe on synthetic signals. No model training or paper results are reproduced by this command.
+
+在安装依赖后，可用 CPU 离线运行 17 项合成测试，无需训练数据或预训练权重。历史实验的输入和运行目录需另备。
+
+For a matching Python 3.12 environment on macOS ARM64, install with `python -m pip install -r requirements.txt -c constraints-macos-arm64-py312.txt`. A warning about the legacy `timm.models.layers` import can appear in this configuration.
 
 ## Method
 
@@ -22,27 +39,9 @@ SR wrappers in `sr_models.py` cover EDSR-x4, SwinIR-x4, and RRDBNet-x4 (ESRGAN-s
 - `tests/` — unit tests for the probe, Iso-Proxy-Gain, evaluation metrics, and model wrappers
 - `third_party/` — vendored SwinIR and EDSR code (see `THIRD_PARTY_NOTICES.md`)
 
-## Install
+## Running experiments
 
-Python 3.9+ is required. The original laboratory environment used CPython 3.11.
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-Install a PyTorch wheel that matches your CPU or CUDA setup. Versions are not pinned.
-
-## Tests
-
-```bash
-python -m pytest tests/ -q
-```
-
-Tests add the repository root to `sys.path`. They are mostly CPU unit tests with synthetic tensors and do not need the excluded weights or datasets.
-
-Some experiment scripts import `regflow_sr` or `baselines` from other laboratory projects that are not in this repository. Those scripts are not covered by the unit tests above.
+The original laboratory environment used CPython 3.11. Select matching PyTorch and torchvision builds for your hardware. Some experiment scripts import `regflow_sr` or `baselines` from separate research projects. The public CPU checks cover the components listed above.
 
 ## What is not in this repo
 
